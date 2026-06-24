@@ -1,0 +1,319 @@
+{
+  "dataset": {
+    "total_examples": 240,
+    "split_sizes": {
+      "train": 168,
+      "validation": 36,
+      "test": 36
+    },
+    "label_distribution": {
+      "reaction": 77,
+      "analysis": 60,
+      "sourced_report": 60,
+      "hot_take": 43
+    },
+    "test_label_distribution": {
+      "reaction": 11,
+      "sourced_report": 9,
+      "analysis": 9,
+      "hot_take": 7
+    }
+  },
+  "training": {
+    "base_model": "distilbert-base-uncased",
+    "epochs": 3,
+    "batch_size": 8,
+    "learning_rate": 2e-05,
+    "max_length": 192,
+    "device": "mps",
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.3045292525064378,
+        "validation_accuracy": 0.6111111111111112
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.0148504262878781,
+        "validation_accuracy": 0.6944444444444444
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.6357316417353494,
+        "validation_accuracy": 0.8333333333333334
+      }
+    ]
+  },
+  "baseline": {
+    "accuracy": 0.4444444444444444,
+    "classification_report": {
+      "analysis": {
+        "precision": 1.0,
+        "recall": 0.2222222222222222,
+        "f1-score": 0.36363636363636365,
+        "support": 9.0
+      },
+      "sourced_report": {
+        "precision": 0.6666666666666666,
+        "recall": 0.2222222222222222,
+        "f1-score": 0.3333333333333333,
+        "support": 9.0
+      },
+      "hot_take": {
+        "precision": 0.3333333333333333,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.2,
+        "support": 7.0
+      },
+      "reaction": {
+        "precision": 0.39285714285714285,
+        "recall": 1.0,
+        "f1-score": 0.5641025641025641,
+        "support": 11.0
+      },
+      "accuracy": 0.4444444444444444,
+      "macro avg": {
+        "precision": 0.5982142857142857,
+        "recall": 0.3968253968253968,
+        "f1-score": 0.36526806526806527,
+        "support": 36.0
+      },
+      "weighted avg": {
+        "precision": 0.6015211640211641,
+        "recall": 0.4444444444444444,
+        "f1-score": 0.38549598549598557,
+        "support": 36.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2,
+        1,
+        1,
+        5
+      ],
+      [
+        0,
+        2,
+        1,
+        6
+      ],
+      [
+        0,
+        0,
+        1,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        11
+      ]
+    ],
+    "labels": [
+      "analysis",
+      "sourced_report",
+      "hot_take",
+      "reaction"
+    ]
+  },
+  "fine_tuned": {
+    "accuracy": 0.75,
+    "classification_report": {
+      "analysis": {
+        "precision": 0.6363636363636364,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.7,
+        "support": 9.0
+      },
+      "sourced_report": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8888888888888888,
+        "support": 9.0
+      },
+      "hot_take": {
+        "precision": 0.5,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.2222222222222222,
+        "support": 7.0
+      },
+      "reaction": {
+        "precision": 0.7857142857142857,
+        "recall": 1.0,
+        "f1-score": 0.88,
+        "support": 11.0
+      },
+      "accuracy": 0.75,
+      "macro avg": {
+        "precision": 0.7027417027417027,
+        "recall": 0.7023809523809523,
+        "f1-score": 0.6727777777777777,
+        "support": 36.0
+      },
+      "weighted avg": {
+        "precision": 0.7186147186147186,
+        "recall": 0.75,
+        "f1-score": 0.709320987654321,
+        "support": 36.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        11
+      ]
+    ],
+    "labels": [
+      "analysis",
+      "sourced_report",
+      "hot_take",
+      "reaction"
+    ]
+  },
+  "calibration_bins": [
+    {
+      "confidence_range": "0.00-0.45",
+      "count": 4,
+      "accuracy": 0.0,
+      "average_confidence": 0.3891
+    },
+    {
+      "confidence_range": "0.45-0.60",
+      "count": 11,
+      "accuracy": 0.6363636363636364,
+      "average_confidence": 0.5153727272727274
+    },
+    {
+      "confidence_range": "0.60-0.80",
+      "count": 12,
+      "accuracy": 0.9166666666666666,
+      "average_confidence": 0.6882833333333332
+    },
+    {
+      "confidence_range": "0.80-1.01",
+      "count": 9,
+      "accuracy": 1.0,
+      "average_confidence": 0.8396333333333332
+    }
+  ],
+  "wrong_predictions": [
+    {
+      "text": "Messi giving me joy even in 2026 was not something I expected. His career end is very near but he's still on an elite level",
+      "true_label": "hot_take",
+      "fine_tuned_prediction": "analysis",
+      "fine_tuned_confidence": 0.505,
+      "baseline_prediction": "analysis"
+    },
+    {
+      "text": "Henry and Zlatan are starting to have some friction now too LMAO this panel has ZERO chemistry. Poor Rebecca Lowe is doing her best \ud83d\udc80",
+      "true_label": "hot_take",
+      "fine_tuned_prediction": "analysis",
+      "fine_tuned_confidence": 0.3909,
+      "baseline_prediction": "reaction"
+    },
+    {
+      "text": "SERIOUSLY... Let history open its arms. Let the world bear witness to this moment. Let glory be etched forever into eternity. I do not call you Leo \u2014 I call you history itself!",
+      "true_label": "analysis",
+      "fine_tuned_prediction": "reaction",
+      "fine_tuned_confidence": 0.5513,
+      "baseline_prediction": "analysis"
+    },
+    {
+      "text": "I could be wrong .. but i think we will witness a historic result this match .. worse than 6-0",
+      "true_label": "hot_take",
+      "fine_tuned_prediction": "analysis",
+      "fine_tuned_confidence": 0.3647,
+      "baseline_prediction": "analysis"
+    },
+    {
+      "text": "What do you think they do with those big-ass flags after the match is over",
+      "true_label": "hot_take",
+      "fine_tuned_prediction": "reaction",
+      "fine_tuned_confidence": 0.5283,
+      "baseline_prediction": "analysis"
+    },
+    {
+      "text": "A larger World Cup had some worrying the competition would suffer. It hasn't",
+      "true_label": "sourced_report",
+      "fine_tuned_prediction": "hot_take",
+      "fine_tuned_confidence": 0.3698,
+      "baseline_prediction": "analysis"
+    },
+    {
+      "text": "Both Messi and Ronaldo \"wasted\" their primes on suboptimal national teams, damn shame, but Messi at least got there in the end",
+      "true_label": "hot_take",
+      "fine_tuned_prediction": "analysis",
+      "fine_tuned_confidence": 0.431,
+      "baseline_prediction": "analysis"
+    },
+    {
+      "text": "[Sofascore] ALMOST PERFECT: Pau Cubars\u00ed\u2019s passing stats at the FIFA World Cup so far: 107/109 v Cape Verde and 98/99 v Saudi Arabia. Among 76 players at this World Cup who have attempted 100+ passes, he\u2019s the one with the fewest inaccurate passes (3) of them all.",
+      "true_label": "analysis",
+      "fine_tuned_prediction": "sourced_report",
+      "fine_tuned_confidence": 0.4534,
+      "baseline_prediction": "analysis"
+    },
+    {
+      "text": "Iraq has been through enough the last 50 years \u0648\u0627\u0644\u0644\u0647 just dont emberass the arabs that bad im begging.",
+      "true_label": "hot_take",
+      "fine_tuned_prediction": "reaction",
+      "fine_tuned_confidence": 0.7843,
+      "baseline_prediction": "analysis"
+    }
+  ],
+  "sample_classifications": [
+    {
+      "text": "Messi giving me joy even in 2026 was not something I expected. His career end is very near but he's still on an elite level",
+      "true_label": "hot_take",
+      "fine_tuned_prediction": "analysis",
+      "fine_tuned_confidence": 0.505
+    },
+    {
+      "text": "The Hotspot | Aramco\u2019s petrodollar backing of World Cup leaves stain of sportswashing",
+      "true_label": "sourced_report",
+      "fine_tuned_prediction": "sourced_report",
+      "fine_tuned_confidence": 0.4765
+    },
+    {
+      "text": "They cooperated on some betting-related prosecutions. The justice minister isn't your average cabinet politician, he is very powerful. He basically has his own political ecosystem, wherein he controls appointments and promotions in other ministries, and sometimes even overrides the president's authority, which is usually supreme in Turkey",
+      "true_label": "analysis",
+      "fine_tuned_prediction": "analysis",
+      "fine_tuned_confidence": 0.5834
+    },
+    {
+      "text": "French anthem continues to be a banger lol",
+      "true_label": "reaction",
+      "fine_tuned_prediction": "reaction",
+      "fine_tuned_confidence": 0.8629
+    },
+    {
+      "text": "I'm here for Mbappe stat padding. I'm hoping \ud83d\ude05",
+      "true_label": "reaction",
+      "fine_tuned_prediction": "reaction",
+      "fine_tuned_confidence": 0.7895
+    }
+  ],
+  "baseline_note": "Groq llama-3.3-70b-versatile zero-shot baseline, run with GROQ_API_KEY."
+}
